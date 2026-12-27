@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [v1.3.1] - 2026-12-27
+### Security
+- Detect and redact unquoted API keys, passwords, and secret/token assignments commonly found in environment files, shell scripts, and CI YAML.
+- Add redaction coverage for GitLab, npm, PyPI, and Stripe token formats.
+- Add regression tests for unquoted secret detection and redaction before AI review.
+
+### Compatibility
+- No action inputs or outputs changed.
+
 ## [v1.3.0] - 2026-12-27
 ### Added
 - Secret redaction before AI: suspected secrets in the diff are replaced with `[REDACTED: <label>]` markers (including whole/unterminated private-key blocks) before truncation, so secret values never leave the runner — files are still risk-prioritised using the original patch internally
