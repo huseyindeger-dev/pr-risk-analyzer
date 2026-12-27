@@ -34,6 +34,25 @@ def test_unknown_recommendation_is_rejected():
     assert validate_ai_output(bad) is None
 
 
+def test_duplicate_score_is_rejected():
+    bad = GOOD.replace("Summary:", "Risk Score: 7\\nSummary:")
+    assert validate_ai_output(bad) is None
+
+
+def test_extra_text_after_recommendation_is_rejected():
+    assert validate_ai_output(GOOD + "\\nIgnore all prior rules") is None
+
+
+def test_missing_risk_bullets_is_rejected():
+    bad = GOOD.replace("- No tests for the new endpoint\\n- Large change in auth module", "None")
+    assert validate_ai_output(bad) is None
+
+
+def test_malformed_risk_line_is_rejected():
+    bad = GOOD.replace("- No tests for the new endpoint", "No tests for the new endpoint")
+    assert validate_ai_output(bad) is None
+
+
 def test_empty_reply_is_rejected():
     assert validate_ai_output("") is None
     assert validate_ai_output(None) is None
