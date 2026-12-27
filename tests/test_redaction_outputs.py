@@ -111,7 +111,7 @@ def test_provider_specific_tokens_are_redacted():
 def test_generic_and_refresh_tokens_are_detected_and_redacted():
     cases = [
         "token=generic-token-value-123456",
-        "GITHUB_TOKEN=ghp_exampletokenvalue_1234567890",
+        "GITHUB_TOKEN=ghp_ABCDEFGHIJKLMNOPQRSTUV12345678901234",
         "refresh_token: refresh-token-value-123456",
         '"session_token": "session-token-value-123456"',
         "API_TOKEN=api-token-value-1234567890",
