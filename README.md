@@ -188,6 +188,17 @@ After merging a version bump into `main`, the release publishes automatically on
 - [ ] GitLab / Bitbucket support
 - [ ] Local CLI mode (`pr-risk analyze ./diff`)
 
+## 🎮 extras/ workspace
+
+Two self-contained projects that do **not** touch the Action's code:
+
+- [`unity-horror/`](unity-horror/) — Unity URP package implementing a visual-quality
+  spec: detailed-mesh/LOD/texture pipeline, cinematic lighting, realistic flashlight,
+  and NPC **player observation & gaze tracking** with a dedicated Observe AI state
+  (`Scripts/`, `Shaders/`, `Docs/`, `Prefabs/`).
+- [`prototype/`](prototype/) — playable browser prototype proving the same
+  flashlight/lighting/gaze systems (Three.js, vendored, no build step). See its README.
+
 ## 🤝 Contributing
 
 Issues and PRs welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).
