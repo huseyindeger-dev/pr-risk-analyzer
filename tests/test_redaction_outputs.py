@@ -108,6 +108,20 @@ def test_provider_specific_tokens_are_redacted():
         assert "[REDACTED:" in redacted
 
 
+def test_generic_and_refresh_tokens_are_detected_and_redacted():
+    cases = [
+        "token=generic-token-value-123456",
+        "refresh_token: refresh-token-value-123456",
+        '"session_token": "session-token-value-123456"',
+    ]
+    for patch in cases:
+        _, findings = check_rules([make_file("src/config.py", 1, 0, "+" + patch)])
+        assert any("CRITICAL" in finding for finding in findings), patch
+        value = patch.split("=", 1)[-1].split(":", 1)[-1].strip().strip('"')
+        redacted = redact_secrets(patch)
+        assert value not in redacted, f"token leaked: {patch}"
+
+
 def test_redact_empty_and_clean_text():
     assert redact_secrets("") == ""
     clean = "+print('hello')"
