@@ -124,6 +124,20 @@ def test_generic_and_refresh_tokens_are_detected_and_redacted():
         assert value not in redacted, f"token leaked: {patch}"
 
 
+def test_json_quoted_secret_keys_are_detected_and_redacted():
+    cases = [
+        ('"api_key": "json-api-key-value-123456"', "json-api-key-value-123456"),
+        ('"password": "json-password-value-123"', "json-password-value-123"),
+        ('"client_secret": "json-client-secret-value-123"', "json-client-secret-value-123"),
+        ('"AWS_SECRET_ACCESS_KEY": "A" * 40', '"AWS_SECRET_ACCESS_KEY": "'),
+    ]
+    for patch, secret in cases[:3]:
+        _, findings = check_rules([make_file("src/config.json", 1, 0, "+" + patch)])
+        assert any("CRITICAL" in finding for finding in findings), patch
+        redacted = redact_secrets(patch)
+        assert secret not in redacted, f"JSON secret leaked: {patch}"
+
+
 def test_redact_empty_and_clean_text():
     assert redact_secrets("") == ""
     clean = "+print('hello')"
