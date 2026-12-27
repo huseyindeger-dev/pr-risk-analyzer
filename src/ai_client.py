@@ -2,11 +2,12 @@
 AI Client - Hybrid fallback chain (all free tiers, no card needed)
 
 Order:
-  1. Groq        (primary, fastest)
-  2. Gemini      (fallback)
-  3. OpenRouter  (free models, fallback)
-  4. Cloudflare  (last AI fallback)
-  5. None        -> caller falls back to rule-based only
+  1. OpenCode Console (primary)
+  2. Groq             (fallback)
+  3. Gemini           (fallback)
+  4. OpenRouter       (fallback)
+  5. Cloudflare       (last AI fallback)
+  6. None             -> caller falls back to rule-based only
 
 Accuracy guardrails:
   - Low temperature (0.1) and a strict system prompt: only facts visible in the diff.
@@ -22,6 +23,13 @@ from openai import OpenAI
 
 # --- Provider configs (all OpenAI-compatible) ---
 PROVIDERS = [
+    {
+        "name": "OpenCode",
+        "base_url": "https://opencode.ai/inference/openai/v1",
+        "key_env": "OPENCODE_API_KEY",
+        "model_env": "OPENCODE_MODEL",
+        "default_model": "glm-5.3",
+    },
     {
         "name": "Groq",
         "base_url": "https://api.groq.com/openai/v1",
