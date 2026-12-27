@@ -9,19 +9,19 @@ import re
 from risk_config import resolve_config
 
 SECRET_PATTERNS = [
-    (r"(?i)(api[_-]?key|apikey)\s*[:=]\s*['\"][A-Za-z0-9_\-]{16,}['\"]", "Possible API key in code"),
-    (r"(?i)(password|passwd|pwd)\s*[:=]\s*['\"][^'\"]{6,}['\"]", "Possible hardcoded password"),
-    (r"(?i)(secret|access[_-]?token|auth[_-]?token|private[_-]?key)\s*[:=]\s*['\"][^'\"]{8,}['\"]", "Possible hardcoded secret"),
+    (r"(?i)\b(api[_-]?key|apikey)\b[\'\"]?\s*[:=]\s*[\'\"][A-Za-z0-9_\-]{16,}[\'\"]", "Possible API key in code"),
+    (r"(?i)\b(password|passwd|pwd)\b[\'\"]?\s*[:=]\s*[\'\"][^\'\"]{6,}[\'\"]", "Possible hardcoded password"),
+    (r"(?i)\b(secret|access[_-]?token|auth[_-]?token|private[_-]?key)\b[\'\"]?\s*[:=]\s*[\'\"][^\'\"]{8,}[\'\"]", "Possible hardcoded secret"),
     # Unquoted assignments are common in .env files, shell scripts and CI YAML.
-    (r"(?i)\b(api[_-]?key|apikey)\b\s*[:=]\s*(?![\'\"])([A-Za-z0-9_./+=-]{16,})", "Possible unquoted API key"),
-    (r"(?i)\b(password|passwd|pwd)\b\s*[:=]\s*(?![\'\"])([^\s#;,]{6,})", "Possible unquoted password"),
-    (r"(?i)\b(secret|access[_-]?token|auth[_-]?token|private[_-]?key)\b\s*[:=]\s*(?![\'\"])([^\s#;,]{8,})", "Possible unquoted secret"),
+    (r"(?i)\b(api[_-]?key|apikey)\b[\'\"]?\s*[:=]\s*(?![\'\"])([A-Za-z0-9_./+=-]{16,})", "Possible unquoted API key"),
+    (r"(?i)\b(password|passwd|pwd)\b[\'\"]?\s*[:=]\s*(?![\'\"])([^\s#;,]{6,})", "Possible unquoted password"),
+    (r"(?i)\b(secret|access[_-]?token|auth[_-]?token|private[_-]?key)\b[\'\"]?\s*[:=]\s*(?![\'\"])([^\s#;,]{8,})", "Possible unquoted secret"),
     (r"(?i)\b[A-Za-z0-9_-]*token\b[\'\"]?\s*[:=]\s*['\"][^'\"]{20,}['\"]", "Possible hardcoded token"),
     # Generic token names need a higher minimum length to limit false positives.
     (r"(?i)\b[A-Za-z0-9_-]*token\b[\'\"]?\s*[:=]\s*(?![\'\"])([A-Za-z0-9_./+=-]{20,})", "Possible unquoted token"),
     (r"AKIA[0-9A-Z]{16}", "Possible AWS access key"),
     (r"ASIA[0-9A-Z]{16}", "Possible AWS temporary access key"),
-    (r"(?i)aws_secret_access_key\s*[:=]\s*['\"]?[A-Za-z0-9/+=]{40}['\"]?", "Possible AWS secret access key"),
+    (r"(?i)aws_secret_access_key[\'\"]?\s*[:=]\s*[\'\"]?[A-Za-z0-9/+=]{40}[\'\"]?", "Possible AWS secret access key"),
     (r"ghp_[A-Za-z0-9]{36,}", "Possible GitHub personal token"),
     (r"github_pat_[A-Za-z0-9_]{20,}", "Possible GitHub fine-grained token"),
     (r"gh[pousr]_[A-Za-z0-9]{36,}", "Possible GitHub token"),
