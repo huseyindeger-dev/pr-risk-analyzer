@@ -11,19 +11,19 @@ inputs:
     required: false
     default: ""
   groq-api-key:
-    description: "Groq API key (free at console.groq.com). Primary AI provider."
+    description: "Groq API key. Fallback AI provider #1."
     required: false
     default: ""
   gemini-api-key:
-    description: "Google Gemini API key (free at aistudio.google.com). Fallback #1."
+    description: "Google Gemini API key. Fallback AI provider #2."
     required: false
     default: ""
   openrouter-api-key:
-    description: "OpenRouter API key (free models available). Fallback #2."
+    description: "OpenRouter API key. Fallback AI provider #3."
     required: false
     default: ""
   cloudflare-api-token:
-    description: "Cloudflare API token. Fallback #3 (needs account id below)."
+    description: "Cloudflare API token. Fallback AI provider #4 (needs account id below)."
     required: false
     default: ""
   cloudflare-account-id:
