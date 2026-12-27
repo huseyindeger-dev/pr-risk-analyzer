@@ -116,24 +116,24 @@ def validate_ai_output(text: str) -> str | None:
 
     # Fixed order and one-line fields prevent a partial/mixed response from
     # passing merely because it contains the right labels somewhere.
-    score_match = re.fullmatch(r"Risk Score:\\s*(100|[1-9]?\\d)", lines[0])
+    score_match = re.fullmatch(r"Risk Score:\s*(100|[1-9]?\d)", lines[0])
     if not score_match:
         return None
-    if not re.fullmatch(r"Summary:\\s*\\S.+", lines[1]):
+    if not re.fullmatch(r"Summary:\s*\S.+", lines[1]):
         return None
     if lines[2] != "Main Risks:":
         return None
     if not re.fullmatch(
-        r"Recommendation:\\s*(Approve|Request changes|Needs careful review)",
+        r"Recommendation:\s*(Approve|Request changes|Needs careful review)",
         lines[-1],
     ):
         return None
 
     risk_lines = lines[3:-1]
-    if not risk_lines or any(not re.fullmatch(r"-\\s+\\S.*", line) for line in risk_lines):
+    if not risk_lines or any(not re.fullmatch(r"-\s+\S.*", line) for line in risk_lines):
         return None
 
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 # Bound every provider call. Without a timeout a hung/slow provider could
 # stall the whole Action (the SDK default timeout is very generous), and
