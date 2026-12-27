@@ -38,21 +38,24 @@ Rule-based checks run in the GitHub Actions runner. They are pattern-based safeg
 
 ## 3. Optional: enable AI review
 
-AI review uses your own provider key. You only need one provider; the others are optional fallbacks.
+AI review uses your own provider key. OpenCode Console is attempted first, followed by Groq, Gemini, OpenRouter and Cloudflare. You only need one provider; the others are optional fallbacks. OpenCode Console's free-tier chat models are not available to external clients; use a model available to your API key and check current Console pricing.
 
-| Provider | API key secret |
-|----------|----------------|
-| Groq | `GROQ_API_KEY` |
-| Gemini | `GEMINI_API_KEY` |
-| OpenRouter | `OPENROUTER_API_KEY` |
-| Cloudflare Workers AI | `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` |
+| Order | Provider | API key secret |
+|-------|----------|----------------|
+| Primary | OpenCode Console | `OPENCODE_API_KEY` |
+| Fallback 1 | Groq | `GROQ_API_KEY` |
+| Fallback 2 | Gemini | `GEMINI_API_KEY` |
+| Fallback 3 | OpenRouter | `OPENROUTER_API_KEY` |
+| Fallback 4 | Cloudflare Workers AI | `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` |
 
 Add the key under **Repository → Settings → Secrets and variables → Actions**. Then add the relevant input to the Action step, for example:
 
 ```yaml
       - uses: huseyindeger-dev/pr-risk-analyzer@v1
         with:
-          groq-api-key: ${{ secrets.GROQ_API_KEY }}
+          opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}
+          # Optional fallback:
+          # groq-api-key: ${{ secrets.GROQ_API_KEY }}
 ```
 
 If every provider is unavailable or returns an invalid response, the Action falls back to rule-based analysis.
