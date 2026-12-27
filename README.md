@@ -149,6 +149,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details. New users: start with the [G
 - [ ] v2.0 — Local CLI mode (`pr-risk analyze ./diff`)
 
 ## 🤝 Contributing
+ZAPi
 
 Issues and PRs welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).
 
