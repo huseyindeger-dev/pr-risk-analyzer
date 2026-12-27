@@ -4,13 +4,13 @@
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
 ![GitHub Action](https://img.shields.io/badge/GitHub-Action-black.svg)
 ![CI](https://github.com/huseyindeger-dev/pr-risk-analyzer/actions/workflows/ci.yml/badge.svg)
-![Cost: $0](https://img.shields.io/badge/Cost-%240-brightgreen.svg)
+![Rule checks: $0](https://img.shields.io/badge/Rule%20checks-%240-brightgreen.svg)
 
 Automatically analyzes every Pull Request for risk and posts a clear review comment — so maintainers can spot dangerous changes in seconds instead of reading thousands of lines.
 
-**Hybrid by design:** free rule-based checks always run. AI review uses a fallback chain of free tiers. If every AI provider is rate-limited, it gracefully falls back to rules only.
+**Hybrid by design:** free rule-based checks always run. Optional AI review uses your provider keys in a fallback chain. OpenCode Console is first; provider usage may be billed according to your selected model. If every AI provider is rate-limited, it gracefully falls back to rules only.
 
-> Built for open-source maintainers. $0 to run, no credit card required.
+> Built for open-source maintainers. Rule-based checks cost $0; optional AI usage follows your provider pricing.
 
 ---
 
@@ -132,7 +132,7 @@ See [examples/example-comment.md](examples/example-comment.md) for full example.
 | `config-path` | No | Path to `.pr-risk.yml` in your repo. Missing file = built-in defaults. |
 | `fail-threshold` | No | Risk score (0–100) at or above which the step **fails** (after posting the comment). Empty = never fail. |
 
-Without any key, only free rule checks run. OpenCode Console model access and pricing depend on the model selected in your Console account; check its live catalog before use.
+Without any key, only free rule checks run. OpenCode Console model access and pricing depend on the model selected in your Console account; check its live catalog before use. Free-tier chat models are only available inside OpenCode and return 403 to external clients, so select a model enabled for API use.
 
 The Action also exposes step outputs — `risk-score`, `risk-label` (`Low`/`Medium`/`High`) and `findings-count` — so downstream steps can branch on the result:
 
