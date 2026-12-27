@@ -102,30 +102,38 @@ def _get_base_url(provider: dict) -> str | None:
 
 def validate_ai_output(text: str) -> str | None:
     """
-    Check that the model reply follows the required format.
-    Returns the cleaned reply if valid, otherwise None (reply is rejected).
+    Accept only the exact review structure requested from the model.
+
+    This is structural validation, not proof that claims are true: the model
+    is still instructed to report only facts present in the untrusted diff.
     """
-    if not text:
+    if not text or not isinstance(text, str):
         return None
 
-    score_match = re.search(r"Risk Score:\s*(\d{1,3})\b", text)
-    if not score_match or not (0 <= int(score_match.group(1)) <= 100):
+    lines = [line.strip() for line in text.strip().splitlines()]
+    if len(lines) < 5:
         return None
 
-    if not re.search(r"Summary:\s*\S", text):
+    # Fixed order and one-line fields prevent a partial/mixed response from
+    # passing merely because it contains the right labels somewhere.
+    score_match = re.fullmatch(r"Risk Score:\\s*(100|[1-9]?\\d)", lines[0])
+    if not score_match:
         return None
-    if "Main Risks:" not in text:
+    if not re.fullmatch(r"Summary:\\s*\\S.+", lines[1]):
+        return None
+    if lines[2] != "Main Risks:":
+        return None
+    if not re.fullmatch(
+        r"Recommendation:\\s*(Approve|Request changes|Needs careful review)",
+        lines[-1],
+    ):
         return None
 
-    rec_match = re.search(r"Recommendation:\s*(.+)", text)
-    if not rec_match:
-        return None
-    recommendation = rec_match.group(1).strip().rstrip(".")
-    if recommendation not in ALLOWED_RECOMMENDATIONS:
+    risk_lines = lines[3:-1]
+    if not risk_lines or any(not re.fullmatch(r"-\\s+\\S.*", line) for line in risk_lines):
         return None
 
-    return text.strip()
-
+    return "\\n".join(lines)
 
 # Bound every provider call. Without a timeout a hung/slow provider could
 # stall the whole Action (the SDK default timeout is very generous), and
