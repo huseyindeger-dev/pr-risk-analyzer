@@ -80,8 +80,10 @@ jobs:
   analyze:
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pull-requests: write
     steps:
+      - uses: actions/checkout@v4
       - uses: huseyindeger-dev/pr-risk-analyzer@v1
         with:
           groq-api-key: ${{ secrets.GROQ_API_KEY }}
