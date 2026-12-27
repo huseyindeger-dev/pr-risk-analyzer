@@ -35,6 +35,15 @@ jobs:
           fi
 
           TAG="v$VERSION"
+          if ! grep -Fqx "__version__ = \"$VERSION\"" src/analyzer.py; then
+            echo "src/analyzer.py version does not match requested release $TAG"
+            exit 1
+          fi
+          if ! grep -Fq "## [$TAG]" CHANGELOG.md; then
+            echo "CHANGELOG.md has no entry for $TAG"
+            exit 1
+          fi
+
           git fetch --tags origin
           if git rev-parse --verify "refs/tags/$TAG" >/dev/null 2>&1; then
             echo "Tag $TAG already exists; refusing to overwrite a release."
