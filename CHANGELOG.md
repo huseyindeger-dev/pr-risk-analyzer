@@ -5,7 +5,7 @@
 ## [v1.3.1] - 2026-12-27
 ### Security
 - Detect and redact unquoted API keys, passwords, and secret/token assignments commonly found in environment files, shell scripts, and CI YAML.
-- Add redaction coverage for GitLab, npm, PyPI, and Stripe token formats.
+- Add redaction coverage for GitLab, npm, PyPI, Stripe, generic, refresh, ID, and session token formats.
 - Add regression tests for unquoted secret detection and redaction before AI review.
 - Require the AI response to follow one exact, ordered structure with a valid score, risk bullets, and a final allow-listed recommendation.\n- Pin runtime dependencies to versions exercised by CI.
 
