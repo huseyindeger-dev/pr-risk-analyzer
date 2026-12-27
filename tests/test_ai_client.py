@@ -104,8 +104,7 @@ def test_fallback_chain_moves_to_next_provider_on_error():
             self.chat = SimpleNamespace(completions=FakeCompletions(base_url))
 
     env = {"GROQ_API_KEY": "k1", "GEMINI_API_KEY": "k2"}
-    with patch.dict(os.environ, env, clear=True), \
-            patch.object(ai_client, "OpenAI", FakeOpenAI):
+    with patch.dict(os.environ, env, clear=True), patch.object(ai_client, "OpenAI", FakeOpenAI):
         result = ai_client.analyze_with_ai("some diff", ["src/app.py"])
 
     assert result == GOOD
@@ -117,3 +116,28 @@ def test_fallback_chain_moves_to_next_provider_on_error():
 def test_no_keys_returns_none():
     with patch.dict(os.environ, {}, clear=True):
         assert ai_client.analyze_with_ai("some diff", ["src/app.py"]) is None
+
+
+def test_opencode_is_first_provider_and_uses_console_chat_endpoint():
+    calls = []
+
+    class FakeCompletions:
+        def create(self, **kwargs):
+            calls.append(kwargs)
+            return SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content=GOOD))]
+            )
+
+    class FakeOpenAI:
+        def __init__(self, base_url=None, **kwargs):
+            calls.append({"base_url": base_url, **kwargs})
+            self.chat = SimpleNamespace(completions=FakeCompletions())
+
+    env = {"OPENCODE_API_KEY": "opencode-test-key", "GROQ_API_KEY": "groq-test-key"}
+    with patch.dict(os.environ, env, clear=True), \\
+            patch.object(ai_client, "OpenAI", FakeOpenAI):
+        result = ai_client.analyze_with_ai("some diff", ["src/app.py"])
+
+    assert result == GOOD
+    assert calls[0]["base_url"] == "https://opencode.ai/inference/openai/v1"
+    assert calls[1]["model"] == "glm-5.3"
