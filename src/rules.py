@@ -11,11 +11,11 @@ from risk_config import resolve_config
 SECRET_PATTERNS = [
     (r"(?i)\b(api[_-]?key|apikey)\b[\'\"]?\s*[:=]\s*[\'\"][A-Za-z0-9_\-]{16,}[\'\"]", "Possible API key in code"),
     (r"(?i)\b(password|passwd|pwd)\b[\'\"]?\s*[:=]\s*[\'\"][^\'\"]{6,}[\'\"]", "Possible hardcoded password"),
-    (r"(?i)\b(secret|access[_-]?token|auth[_-]?token|private[_-]?key)\b[\'\"]?\s*[:=]\s*[\'\"][^\'\"]{8,}[\'\"]", "Possible hardcoded secret"),
+    (r"(?i)\b(secret|client[_-]?secret|access[_-]?token|auth[_-]?token|private[_-]?key)\b[\'\"]?\s*[:=]\s*[\'\"][^\'\"]{8,}[\'\"]", "Possible hardcoded secret"),
     # Unquoted assignments are common in .env files, shell scripts and CI YAML.
     (r"(?i)\b(api[_-]?key|apikey)\b[\'\"]?\s*[:=]\s*(?![\'\"])([A-Za-z0-9_./+=-]{16,})", "Possible unquoted API key"),
     (r"(?i)\b(password|passwd|pwd)\b[\'\"]?\s*[:=]\s*(?![\'\"])([^\s#;,]{6,})", "Possible unquoted password"),
-    (r"(?i)\b(secret|access[_-]?token|auth[_-]?token|private[_-]?key)\b[\'\"]?\s*[:=]\s*(?![\'\"])([^\s#;,]{8,})", "Possible unquoted secret"),
+    (r"(?i)\b(secret|client[_-]?secret|access[_-]?token|auth[_-]?token|private[_-]?key)\b[\'\"]?\s*[:=]\s*(?![\'\"])([^\s#;,]{8,})", "Possible unquoted secret"),
     (r"(?i)\b[A-Za-z0-9_-]*token\b[\'\"]?\s*[:=]\s*['\"][^'\"]{20,}['\"]", "Possible hardcoded token"),
     # Generic token names need a higher minimum length to limit false positives.
     (r"(?i)\b[A-Za-z0-9_-]*token\b[\'\"]?\s*[:=]\s*(?![\'\"])([A-Za-z0-9_./+=-]{20,})", "Possible unquoted token"),
