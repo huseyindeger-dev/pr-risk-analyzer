@@ -19,7 +19,7 @@ Automatically analyzes every Pull Request for risk and posts a clear review comm
 | Check | What it catches |
 |-------|-----------------|
 | 🔴 Risk score | 0-100 score for every PR |
-| 🔑 Secret detection | API keys, passwords, AWS/GitHub/Google/Slack tokens, JWTs in added lines — placeholders ignored |
+| 🔑 Secret detection | API keys, passwords, AWS/GitHub/GitLab/npm/PyPI/Stripe/Google/Slack tokens, JWTs in added lines — placeholders ignored |
 | 📏 Large PR | Flags PRs over 200 / 500 / 1000 lines |
 | 🧪 Missing tests | Code changed but no tests touched |
 | ⚙️ Sensitive files | `.env`, Docker, CI workflows, lockfiles |
@@ -156,7 +156,7 @@ checks:
 ## 🔒 Privacy & security
 
 - Rule checks run **entirely inside GitHub Actions** — code never leaves the runner.
-- AI mode sends only a **truncated diff** to the provider you choose, using **your own key** — and suspected secrets in that diff are replaced with `[REDACTED: ...]` markers first, so secret values never leave the runner.
+- AI mode sends only a **truncated diff** to the provider you choose, using **your own key** — and suspected secrets in that diff are replaced with `[REDACTED: ...]` markers first. Detection is pattern-based, so treat it as defense-in-depth and never commit real credentials.
 - We never log secrets. Patterns are regex-based (added lines only, placeholders ignored), no external calls for rules. See [SECURITY.md](SECURITY.md) to report a vulnerability privately.
 
 ## 🧪 Development
