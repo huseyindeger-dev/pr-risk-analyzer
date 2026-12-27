@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: huseyindeger-dev/pr-risk-analyzer@v1
         with:
+          opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}
           groq-api-key: ${{ secrets.GROQ_API_KEY }}
           gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
           # fail-threshold: 60   # uncomment to fail the step on high-risk PRs
