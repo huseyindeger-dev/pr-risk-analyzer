@@ -1,11 +1,15 @@
 name: "PR Risk Analyzer - Hybrid AI"
-description: "Free PR risk checks + AI review with auto fallback (Groq, Gemini, OpenRouter, Cloudflare)."
+description: "Free PR risk checks + AI review with auto fallback (OpenCode, Groq, Gemini, OpenRouter, Cloudflare)."
 author: "Hüseyin Değer"
 branding:
   icon: "shield"
   color: "blue"
 
 inputs:
+  opencode-api-key:
+    description: "OpenCode Console API key (primary AI provider)."
+    required: false
+    default: ""
   groq-api-key:
     description: "Groq API key (free at console.groq.com). Primary AI provider."
     required: false
@@ -67,6 +71,7 @@ runs:
       shell: bash
       env:
         GITHUB_TOKEN: ${{ inputs.github-token }}
+        OPENCODE_API_KEY: ${{ inputs.opencode-api-key }}
         GROQ_API_KEY: ${{ inputs.groq-api-key }}
         GEMINI_API_KEY: ${{ inputs.gemini-api-key }}
         OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}
