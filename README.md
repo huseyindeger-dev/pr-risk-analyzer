@@ -23,7 +23,7 @@ Automatically analyzes every Pull Request for risk and posts a clear review comm
 | 📏 Large PR | Flags PRs over 200 / 500 / 1000 lines |
 | 🧪 Missing tests | Code changed but no tests touched |
 | ⚙️ Sensitive files | `.env`, Docker, CI workflows, lockfiles |
-| 🤖 Hybrid AI | Groq → Gemini → OpenRouter → Cloudflare |
+| 🤖 Hybrid AI | OpenCode → Groq → Gemini → OpenRouter → Cloudflare |
 | 🛟 Graceful degradation | AI down? Rules still protect you |
 | 💬 Single comment | New pushes update the same comment instead of spamming the PR |
 | ⚙️ Configurable | Optional `.pr-risk.yml` tunes thresholds, penalties, checks and the AI diff budget |
@@ -46,10 +46,11 @@ PR opened
   ├─ Rule checks (always, free, no key, offline)
   │
   └─ AI review (optional, your free key)
-       ├─ 1. Groq (free, fastest)
-       ├─ 2. Gemini (free)
-       ├─ 3. OpenRouter free models
-       ├─ 4. Cloudflare Workers AI (free)
+       ├─ 1. OpenCode Console (primary)
+       ├─ 2. Groq
+       ├─ 3. Gemini
+       ├─ 4. OpenRouter
+       ├─ 5. Cloudflare Workers AI
        └─ All failed? → Post rule-only comment ✅
 ```
 
@@ -85,12 +86,12 @@ The Action posts a risk comment using rule-based checks. It can flag suspected s
 
 **3. Enable AI review later (optional)**
 
-To add AI feedback, create a provider API key and save it as a GitHub Actions repository secret. For example, add `GROQ_API_KEY` under **Settings → Secrets and variables → Actions**, then extend the Action step:
+To add AI feedback, create a provider API key and save it as a GitHub Actions repository secret. OpenCode Console is tried first; Groq, Gemini, OpenRouter and Cloudflare remain as fallbacks. Add `OPENCODE_API_KEY` under **Settings → Secrets and variables → Actions**, then extend the Action step:
 
 ```yaml
       - uses: huseyindeger-dev/pr-risk-analyzer@v1
         with:
-          groq-api-key: ${{ secrets.GROQ_API_KEY }}
+          opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}
           # Optional fallbacks:
           # gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
           # openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
@@ -122,15 +123,16 @@ See [examples/example-comment.md](examples/example-comment.md) for full example.
 
 | Input | Required | Description |
 |-------|----------|-------------|
-| `groq-api-key` | No | Groq key (free). Primary AI. |
-| `gemini-api-key` | No | Gemini key (free). Fallback 1. |
-| `openrouter-api-key` | No | OpenRouter key. Fallback 2. |
-| `cloudflare-api-token` + `cloudflare-account-id` | No | Cloudflare. Fallback 3. |
+| `opencode-api-key` | No | OpenCode Console key. Primary AI provider. |
+| `groq-api-key` | No | Groq key. Fallback 1. |
+| `gemini-api-key` | No | Gemini key. Fallback 2. |
+| `openrouter-api-key` | No | OpenRouter key. Fallback 3. |
+| `cloudflare-api-token` + `cloudflare-account-id` | No | Cloudflare. Fallback 4. |
 | `github-token` | No | Defaults to `github.token`. |
 | `config-path` | No | Path to `.pr-risk.yml` in your repo. Missing file = built-in defaults. |
 | `fail-threshold` | No | Risk score (0–100) at or above which the step **fails** (after posting the comment). Empty = never fail. |
 
-Without any key, only free rule checks run.
+Without any key, only free rule checks run. OpenCode Console model access and pricing depend on the model selected in your Console account; check its live catalog before use.
 
 The Action also exposes step outputs — `risk-score`, `risk-label` (`Low`/`Medium`/`High`) and `findings-count` — so downstream steps can branch on the result:
 
