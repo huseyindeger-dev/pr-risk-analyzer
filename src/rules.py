@@ -16,9 +16,9 @@ SECRET_PATTERNS = [
     (r"(?i)\b(api[_-]?key|apikey)\b\s*[:=]\s*(?![\'\"])([A-Za-z0-9_./+=-]{16,})", "Possible unquoted API key"),
     (r"(?i)\b(password|passwd|pwd)\b\s*[:=]\s*(?![\'\"])([^\s#;,]{6,})", "Possible unquoted password"),
     (r"(?i)\b(secret|access[_-]?token|auth[_-]?token|private[_-]?key)\b\s*[:=]\s*(?![\'\"])([^\s#;,]{8,})", "Possible unquoted secret"),
-    (r"(?i)\b(token|refresh[_-]?token|id[_-]?token|session[_-]?token)\b\s*[:=]\s*['\"][^'\"]{20,}['\"]", "Possible hardcoded token"),
+    (r"(?i)\b[A-Za-z0-9_-]*token\b\s*[:=]\s*['\"][^'\"]{20,}['\"]", "Possible hardcoded token"),
     # Generic token names need a higher minimum length to limit false positives.
-    (r"(?i)\b(token|refresh[_-]?token|id[_-]?token|session[_-]?token)\b\s*[:=]\s*(?![\'\"])([A-Za-z0-9_./+=-]{20,})", "Possible unquoted token"),
+    (r"(?i)\b[A-Za-z0-9_-]*token\b\s*[:=]\s*(?![\'\"])([A-Za-z0-9_./+=-]{20,})", "Possible unquoted token"),
     (r"AKIA[0-9A-Z]{16}", "Possible AWS access key"),
     (r"ASIA[0-9A-Z]{16}", "Possible AWS temporary access key"),
     (r"(?i)aws_secret_access_key\s*[:=]\s*['\"]?[A-Za-z0-9/+=]{40}['\"]?", "Possible AWS secret access key"),
