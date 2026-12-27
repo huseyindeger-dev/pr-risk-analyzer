@@ -104,8 +104,7 @@ def test_fallback_chain_moves_to_next_provider_on_error():
             self.chat = SimpleNamespace(completions=FakeCompletions(base_url))
 
     env = {"GROQ_API_KEY": "k1", "GEMINI_API_KEY": "k2"}
-    with patch.dict(os.environ, env, clear=True), \
-            patch.object(ai_client, "OpenAI", FakeOpenAI):
+    with patch.dict(os.environ, env, clear=True), patch.object(ai_client, "OpenAI", FakeOpenAI):
         result = ai_client.analyze_with_ai("some diff", ["src/app.py"])
 
     assert result == GOOD
