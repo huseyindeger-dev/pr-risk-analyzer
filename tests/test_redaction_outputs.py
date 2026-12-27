@@ -71,6 +71,43 @@ def test_build_diff_summary_never_sends_raw_secret_to_ai():
     assert "[REDACTED:" in summary
 
 
+def test_redact_unquoted_env_and_ci_secrets():
+    cases = [
+        ("api_key=sk_live_1234567890abcdef", "sk_live_1234567890abcdef"),
+        ("password=supersecret123", "supersecret123"),
+        ("ACCESS_TOKEN: ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"),
+        ("secret: unquoted-secret-value-123", "unquoted-secret-value-123"),
+    ]
+    for patch, secret in cases:
+        redacted = redact_secrets(patch)
+        assert secret not in redacted, f"unquoted secret leaked: {patch}"
+        assert "[REDACTED:" in redacted
+
+
+def test_unquoted_secrets_are_flagged_by_rule_checks():
+    cases = [
+        "api_key=sk_live_1234567890abcdef",
+        "password=supersecret123",
+        "ACCESS_TOKEN: ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+    ]
+    for patch in cases:
+        _, findings = check_rules([make_file("src/config.py", 1, 0, "+" + patch)])
+        assert any("CRITICAL" in finding for finding in findings), patch
+
+
+def test_provider_specific_tokens_are_redacted():
+    tokens = [
+        "glpat-" + "A" * 24,
+        "npm_" + "B" * 32,
+        "pypi-" + "C" * 55,
+        "sk_live_" + "D" * 20,
+    ]
+    for token in tokens:
+        redacted = redact_secrets("+TOKEN=" + token)
+        assert token not in redacted
+        assert "[REDACTED:" in redacted
+
+
 def test_redact_empty_and_clean_text():
     assert redact_secrets("") == ""
     clean = "+print('hello')"
