@@ -171,6 +171,10 @@ python -m pytest -q tests/      # full test suite
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for details. New users: start with the [Getting Started guide](GETTING_STARTED.md).
 
+## 🚢 Publishing a release
+
+After merging a version bump into `main`, open **Actions → Publish Release → Run workflow** and enter the version without a leading `v` (for example, `1.3.1`). The workflow validates the version, creates an immutable version tag, updates the moving major tag (for example, `v1`), and publishes a GitHub Release with generated notes. It requires the repository's default `GITHUB_TOKEN` to have the workflow's declared `contents: write` permission.
+
 ## 🗺️ Roadmap
 
 - [x] v1.0 — Hybrid AI + rules, GitHub Action
