@@ -195,3 +195,4 @@ Issues and PRs welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## 📄 License
 
 [MIT](LICENSE) © 2026 Hüseyin Değer
+..
