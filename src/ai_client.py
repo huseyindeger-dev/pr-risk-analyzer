@@ -1,5 +1,5 @@
 """
-AI Client - Hybrid fallback chain (all free tiers, no card needed)
+AI Client - Hybrid provider fallback chain (user-supplied API keys)
 
 Order:
   1. OpenCode Console (primary)
