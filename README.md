@@ -83,7 +83,7 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: huseyindeger-dev/pr-risk-analyzer@v1
         with:
           groq-api-key: ${{ secrets.GROQ_API_KEY }}
