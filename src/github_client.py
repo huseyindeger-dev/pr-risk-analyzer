@@ -151,11 +151,13 @@ def build_comment(score: int, findings: list[str], ai_text: str | None, files_co
         "### Analysis scope",
         "This report currently analyzes only the files changed in this pull request. The AI review uses a prioritized, size-limited diff.",
         "",
-        "**Choose what to scan next by replying to this PR with one command:**",
+        "**Where to enter your choice:** Open this pull request's **Conversation** tab, scroll to the bottom of the discussion, and use the **Add a comment** box. Post exactly one command as a new comment there.",
+        "",
+        "**Choose what to scan:**",
         "- `/scan-all` — scan the repository's current files, including ignored files such as `.env`.",
         "- `/scan-changed` — analyze only files changed in this pull request.",
         "",
-        "The scan command is handled by GitHub Actions. Only repository owners, members, and collaborators can run it.",
+        "Do not enter the command in the **Files changed** tab, a commit message, or this bot report's text. The command is handled by GitHub Actions. Only repository owners, members, and collaborators can run it.",
         "",
     ])
 
