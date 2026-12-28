@@ -109,7 +109,7 @@ def test_get_pull_request_rejects_closed_pr(monkeypatch):
 
 def test_get_git_head_reads_checked_out_commit(monkeypatch):
     class GitResult:
-        stdout = "abc123\\n"
+        stdout = "abc123\n"
 
     def fake_run(command, **kwargs):
         assert command == ["git", "-C", "target", "rev-parse", "HEAD"]
