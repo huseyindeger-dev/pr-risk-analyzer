@@ -197,3 +197,6 @@ Issues and PRs welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## 📄 License
 
 [MIT](LICENSE) © 2026 Hüseyin Değer
+api= test2121busacıqq21
+sha256= 2BbssahB2342vkAnbcks
+Token = skoqndökhjdvckuhve234t298b
