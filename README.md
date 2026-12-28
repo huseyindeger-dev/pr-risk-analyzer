@@ -40,6 +40,8 @@ Automatically analyzes every Pull Request for risk and posts a clear review comm
 
 ![PR risk comment](docs/pr-comment.png)
 
+Each PR comment now explains that the default review covers changed PR files and asks whether maintainers want a full repository scan. Enable `scan-repository: true` in the Action to run the broader scan; optionally add `scan-git-history: true` for available local history.
+
 ## 🔗 Hybrid fallback chain
 
 ```
