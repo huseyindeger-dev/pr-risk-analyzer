@@ -90,9 +90,8 @@ def test_upsert_creates_comment_when_none_exists():
     assert calls["post_json"] == {"body": "first report"}
 
 
-def test_build_comment_asks_about_analysis_scope():
+def test_build_comment_shows_scan_commands():
     comment = analyzer.build_comment(0, [], None, 1)
-    assert "This report currently analyzes the files changed in this pull request." in comment
-    assert "Would you like a full repository scan" in comment
-    assert "scan-repository: true" in comment
-    assert "scan-git-history: true" in comment
+    assert "This report currently analyzes only the files changed" in comment
+    assert "`/scan-all`" in comment
+    assert "`/scan-changed`" in comment
