@@ -112,6 +112,16 @@ def build_comment(score: int, findings: list[str], ai_text: str | None, files_co
         lines.append("> *AI review unavailable (no key or all providers rate-limited). Rule-based analysis above still applies.*")
         lines.append("")
 
+    lines.extend([
+        "### Analysis scope",
+        "This report currently analyzes the files changed in this pull request. Rule-based checks cover the changed files; the AI review uses a prioritized, size-limited diff.",
+        "",
+        "**Would you like a full repository scan, or should I keep analyzing only the files changed in this PR?**",
+        "",
+        "To enable a full scan, set `scan-repository: true` in the GitHub Action. Add `scan-git-history: true` to include available local Git history.",
+        "",
+    ])
+
     lines.append("---")
     lines.append("*Powered by [PR Risk Analyzer](https://github.com/huseyindeger-dev/pr-risk-analyzer) · Rule checks are free, AI part uses your own free key (Groq/Gemini).*")
     return "\n".join(lines)
