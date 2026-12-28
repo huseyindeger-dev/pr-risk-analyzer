@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pr-risk-analyzer"
-version = "1.6.0"
+version = "1.6.1"
 description = "PR risk analysis and full-repository secret scanning (GitHub Action + CLI)"
 readme = "README.md"
 requires-python = ">=3.10"
