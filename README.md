@@ -5,7 +5,7 @@
 ![GitHub Action](https://img.shields.io/badge/GitHub-Action-black.svg)
 ![CI](https://github.com/huseyindeger-dev/pr-risk-analyzer/actions/workflows/ci.yml/badge.svg)
 ![Cost: $0](https://img.shields.io/badge/Cost-%240-brightgreen.svg)
-
+.
 Automatically analyzes every Pull Request for risk and posts a clear review comment — so maintainers can spot dangerous changes in seconds instead of reading thousands of lines.
 
 **Hybrid by design:** free rule-based checks always run. AI review uses a fallback chain of free tiers. If every AI provider is rate-limited, it gracefully falls back to rules only.
