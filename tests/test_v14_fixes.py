@@ -154,7 +154,7 @@ def test_pyproject_version_matches_package_version():
     text = _read("pyproject.toml")
     match = re.search(r'(?m)^version = "([^"]+)"', text)
     assert match is not None
-    assert match.group(1) == analyzer.__version__ == "1.6.0"
+    assert match.group(1) == analyzer.__version__ == "1.6.1"
 
 
 def test_pyproject_dependencies_match_requirements():
