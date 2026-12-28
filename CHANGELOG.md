@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [v1.6.1] - 2026-12-29
+### Changed
+- Keep the existing PR risk assessment layout (risk score, rule checks, AI review, and analysis scope) and make the scan choice instructions explicit.
+- Tell users exactly where to post commands: the PR **Conversation** tab's bottom **Add a comment** box, as a new standalone comment.
+- Clarify that commands should not be entered in commit messages, the PR description, or inline **Files changed** comments.
+
+### Tests
+- Add regression assertions for the explicit command-entry location.
+
+
 ## [v1.6.0] - 2026-12-29
 ### Added
 - PR conversation slash commands: reply `/scan-all` to scan the checked-out repository working tree, or `/scan-changed` to rerun analysis for only files changed in the PR.
