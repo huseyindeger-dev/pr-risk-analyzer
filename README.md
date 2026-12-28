@@ -173,7 +173,7 @@ To let maintainers choose the scope from the PR conversation, copy [`.github/wor
 - `/scan-all` — scan the PR's complete checked-out working tree, including ignored files such as `.env`.
 - `/scan-changed` — rerun the analysis using only files changed in that pull request.
 
-Only repository owners, members, and collaborators can trigger these commands. The workflow needs the permissions declared in the file (`contents: read`, `pull-requests: read`, and `issues: write`). It checks out PR content as data for scanning and **does not execute scripts or workflows from the PR**. The all-files scan uses the repository's `.pr-risk.yml` scanner settings; binary files, common dependency/build directories, and files over the configured size are still skipped.
+Only repository owners, members, and collaborators can trigger these commands. The workflow needs the permissions declared in the file (`contents: read`, `pull-requests: write`, and `issues: write`) so it can read PR files and post scan results. It checks out PR content as data for scanning and **does not execute scripts or workflows from the PR**. The all-files scan uses the repository's `.pr-risk.yml` scanner settings; binary files, common dependency/build directories, and files over the configured size are still skipped.
 
 For a complete history scan, make sure your checkout step fetches the full history (`fetch-depth: 0`). Otherwise only the commits available in the runner's local clone can be inspected. History scanning is opt-in because it can take longer on large repositories.
 
