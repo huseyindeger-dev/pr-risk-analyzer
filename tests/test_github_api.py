@@ -88,3 +88,11 @@ def test_upsert_creates_comment_when_none_exists():
     assert result is None
     assert calls["post_url"].endswith("/repos/owner/repo/issues/7/comments")
     assert calls["post_json"] == {"body": "first report"}
+
+
+def test_build_comment_asks_about_analysis_scope():
+    comment = analyzer.build_comment(0, [], None, 1)
+    assert "This report currently analyzes the files changed in this pull request." in comment
+    assert "Would you like a full repository scan" in comment
+    assert "scan-repository: true" in comment
+    assert "scan-git-history: true" in comment
