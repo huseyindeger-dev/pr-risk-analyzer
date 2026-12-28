@@ -87,6 +87,41 @@ def upsert_comment(owner: str, repo: str, pr_number: int, token: str, body: str)
     return existing["id"]
 
 
+def upsert_marked_comment(
+    owner: str,
+    repo: str,
+    pr_number: int,
+    token: str,
+    body: str,
+    marker: str,
+) -> int | None:
+    """Update a comment containing *marker*, or create one if none exists."""
+    if marker not in body:
+        raise ValueError("The comment body must contain its marker.")
+    url = f"https://api.github.com/repos/{owner}/{repo}/issues/{pr_number}/comments"
+    existing = next(
+        (
+            comment for comment in _fetch_paginated(url, token)
+            if marker in (comment.get("body") or "")
+        ),
+        None,
+    )
+    if existing is None:
+        post_comment(owner, repo, pr_number, token, body)
+        return None
+
+    update_url = f"https://api.github.com/repos/{owner}/{repo}/issues/comments/{existing['id']}"
+    resp = requests.patch(
+        update_url,
+        headers=_github_headers(token),
+        json={"body": body},
+        timeout=30,
+    )
+    resp.raise_for_status()
+    print(f"[GitHub] Updated marked scan report on PR #{pr_number}")
+    return existing["id"]
+
+
 def build_comment(score: int, findings: list[str], ai_text: str | None, files_count: int) -> str:
     lines = [
         COMMENT_MARKER,
@@ -114,11 +149,13 @@ def build_comment(score: int, findings: list[str], ai_text: str | None, files_co
 
     lines.extend([
         "### Analysis scope",
-        "This report currently analyzes the files changed in this pull request. Rule-based checks cover the changed files; the AI review uses a prioritized, size-limited diff.",
+        "This report currently analyzes only the files changed in this pull request. The AI review uses a prioritized, size-limited diff.",
         "",
-        "**Would you like a full repository scan, or should I keep analyzing only the files changed in this PR?**",
+        "**Choose what to scan next by replying to this PR with one command:**",
+        "- `/scan-all` — scan the repository's current files, including ignored files such as `.env`.",
+        "- `/scan-changed` — analyze only files changed in this pull request.",
         "",
-        "To enable a full scan, set `scan-repository: true` in the GitHub Action. Add `scan-git-history: true` to include available local Git history.",
+        "The scan command is handled by GitHub Actions. Only repository owners, members, and collaborators can run it.",
         "",
     ])
 
