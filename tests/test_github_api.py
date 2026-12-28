@@ -95,3 +95,6 @@ def test_build_comment_shows_scan_commands():
     assert "This report currently analyzes only the files changed" in comment
     assert "`/scan-all`" in comment
     assert "`/scan-changed`" in comment
+    assert "Conversation" in comment
+    assert "Add a comment" in comment
+    assert "Files changed" in comment
