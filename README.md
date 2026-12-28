@@ -234,6 +234,7 @@ After merging a version bump into `main`, the release publishes automatically on
 - [x] v1.3.1 — Hardened secret scanning (unquoted/JSON/generic tokens), strict AI validation, pinned dependencies, automatic releases
 - [x] v1.4 — Pip packaging, synthetic-fixture noise suppression, formatting-tolerant AI validation, release-workflow fixes
 - [x] v1.5 — Full repository secret scanning, optional Git-history scanning, CLI + GitHub Action integration
+- [x] v1.6 — PR comment commands for full-repository or changed-file scans
 - [ ] GitLab / Bitbucket support
 - [ ] Local CLI mode (`pr-risk analyze ./diff`)
 
