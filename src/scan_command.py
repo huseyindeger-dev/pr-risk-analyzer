@@ -15,14 +15,13 @@ import requests
 
 from ai_client import analyze_with_ai
 from github_client import (
-    _fetch_paginated,
     _github_headers,
     build_comment,
     get_pr_files,
     upsert_comment,
     upsert_marked_comment,
 )
-from repository_scanner import format_scan_report, scan_repository
+from repository_scanner import scan_repository
 from risk_config import load_config
 from rules import build_diff_summary, check_rules
 
