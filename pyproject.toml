@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pr-risk-analyzer"
-version = "1.5.1"
+version = "1.6.0"
 description = "PR risk analysis and full-repository secret scanning (GitHub Action + CLI)"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -29,7 +29,7 @@ Issues = "https://github.com/huseyindeger-dev/pr-risk-analyzer/issues"
 # GitHub Action runs src/analyzer.py directly); ship exactly those.
 [tool.setuptools]
 package-dir = { "" = "src" }
-py-modules = ["ai_client", "analyzer", "github_client", "repository_scanner", "risk_config", "rules"]
+py-modules = ["ai_client", "analyzer", "github_client", "repository_scanner", "risk_config", "rules", "scan_command"]
 
 [tool.ruff]
 line-length = 120
