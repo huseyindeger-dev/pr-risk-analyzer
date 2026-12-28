@@ -1,7 +1,6 @@
 """Tests for authenticated PR scan slash commands and their handlers."""
 import os
 import sys
-from pathlib import Path
 
 import pytest
 
@@ -106,6 +105,18 @@ def test_get_pull_request_rejects_closed_pr(monkeypatch):
     )
     with pytest.raises(ValueError, match="not open"):
         scan_command._get_pull_request("owner/repo", 7, "token")
+
+
+def test_get_git_head_reads_checked_out_commit(monkeypatch):
+    class GitResult:
+        stdout = "abc123\\n"
+
+    def fake_run(command, **kwargs):
+        assert command == ["git", "-C", "target", "rev-parse", "HEAD"]
+        return GitResult()
+
+    monkeypatch.setattr(scan_command.subprocess, "run", fake_run)
+    assert scan_command._get_git_head("target") == "abc123"
 
 
 def test_changed_file_handler_reanalyzes_only_pr_files(monkeypatch, tmp_path):
