@@ -16,6 +16,7 @@ so existing imports (``from analyzer import check_rules``) keep working.
 Local demo (no GitHub event needed):
     python src/analyzer.py --demo
 """
+import argparse
 import json
 import os
 import sys
@@ -34,6 +35,7 @@ from github_client import (  # noqa: E402
     post_comment,
     upsert_comment,
 )
+from repository_scanner import format_scan_report, scan_repository  # noqa: E402
 from risk_config import (  # noqa: E402
     DEFAULT_CONFIG,
     SENSITIVE_FILES,
@@ -55,7 +57,7 @@ from rules import (  # noqa: E402
     risk_label,
 )
 
-__version__ = "1.4.0"
+__version__ = "1.5.0"
 
 __all__ = [
     "COMMENT_MARKER",
@@ -82,6 +84,9 @@ __all__ = [
     "parse_fail_threshold",
     "post_comment",
     "redact_secrets",
+    "format_scan_report",
+    "scan_repository",
+    "run_repository_scan",
     "resolve_config",
     "resolve_fail_threshold",
     "risk_label",
@@ -186,9 +191,67 @@ def run_demo(config: dict | None = None):
     _enforce_threshold(score, resolve_fail_threshold())
 
 
+def run_repository_scan(argv: list[str] | None = None) -> int:
+    """Run a full working-tree scan and optionally inspect reachable Git history."""
+    parser = argparse.ArgumentParser(
+        description="Scan repository files for potential hardcoded secrets."
+    )
+    parser.add_argument(
+        "--scan-repo", nargs="?", const=".", required=True, metavar="PATH",
+        help="scan the whole working tree at PATH (defaults to the current directory)",
+    )
+    parser.add_argument(
+        "--scan-git-history", action="store_true",
+        help="also scan file blobs reachable from local Git branches and tags",
+    )
+    parser.add_argument(
+        "--max-file-size", type=int, default=None, metavar="BYTES",
+        help="maximum file/blob size to inspect (default: .pr-risk.yml or 2 MiB)",
+    )
+    parser.add_argument(
+        "--fail-on-findings", action="store_true",
+        help="exit with status 1 when potential secrets are found (useful in CI)",
+    )
+    parser.add_argument(
+        "--json", action="store_true", dest="json_output",
+        help="print a machine-readable JSON report",
+    )
+    args = parser.parse_args(argv)
+
+    config = load_config(_config_path_from_args(argv))
+    scan_config = config["repository_scan"]
+    max_file_size = (
+        args.max_file_size
+        if args.max_file_size is not None
+        else scan_config["max_file_size_bytes"]
+    )
+    try:
+        result = scan_repository(
+            args.scan_repo,
+            scan_git_history=(
+                args.scan_git_history or scan_config["scan_git_history"]
+            ),
+            max_file_size_bytes=max_file_size,
+            exclude_dirs=scan_config["exclude_dirs"],
+        )
+    except ValueError as exc:
+        print(f"[Scanner] Error: {exc}", file=sys.stderr)
+        return 2
+
+    if args.json_output:
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    else:
+        print(format_scan_report(result))
+
+    return 1 if args.fail_on_findings and result["findings_count"] else 0
+
+
 # ---------- Main ----------
 
 def main():
+    if "--scan-repo" in sys.argv:
+        sys.exit(run_repository_scan(sys.argv[1:]))
+
     config = load_config(_config_path_from_args())
 
     if "--demo" in sys.argv:

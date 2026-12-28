@@ -1,5 +1,5 @@
 name: "PR Risk Analyzer - Hybrid AI"
-description: "Free PR risk checks + AI review with auto fallback (Groq, Gemini, OpenRouter, Cloudflare)."
+description: "PR risk checks, optional full-repository secret scanning, and AI review with provider fallback."
 author: "Hüseyin Değer"
 branding:
   icon: "shield"
@@ -38,6 +38,18 @@ inputs:
     description: "Optional risk score (0-100) at or above which the step fails (exit 1) after posting the comment. Empty = never fail."
     required: false
     default: ""
+  scan-repository:
+    description: "Also scan the checked-out repository working tree for potential secrets."
+    required: false
+    default: "false"
+  scan-git-history:
+    description: "Include blobs reachable from local Git branches and tags in the repository scan."
+    required: false
+    default: "false"
+  scan-fail-on-findings:
+    description: "Fail the repository-scan step when potential secrets are found."
+    required: false
+    default: "false"
 
 outputs:
   risk-score:
@@ -75,3 +87,18 @@ runs:
         PR_RISK_CONFIG: ${{ inputs.config-path }}
         PR_RISK_FAIL_THRESHOLD: ${{ inputs.fail-threshold }}
       run: python ${{ github.action_path }}/src/analyzer.py
+
+    - name: Scan full repository for potential secrets
+      if: inputs.scan-repository == 'true'
+      shell: bash
+      env:
+        PR_RISK_CONFIG: ${{ inputs.config-path }}
+      run: |
+        ARGS=(--scan-repo "$GITHUB_WORKSPACE")
+        if [[ "${{ inputs.scan-git-history }}" == "true" ]]; then
+          ARGS+=(--scan-git-history)
+        fi
+        if [[ "${{ inputs.scan-fail-on-findings }}" == "true" ]]; then
+          ARGS+=(--fail-on-findings)
+        fi
+        python "${{ github.action_path }}/src/analyzer.py" "${ARGS[@]}"

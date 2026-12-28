@@ -20,6 +20,8 @@ Automatically analyzes every Pull Request for risk and posts a clear review comm
 |-------|-----------------|
 | 🔴 Risk score | 0-100 score for every PR |
 | 🔑 Secret detection | API keys, passwords, AWS/GitHub/GitLab/npm/PyPI/Stripe/Google/Slack tokens, JWTs in added lines — placeholders ignored, synthetic fixtures in test files ignored |
+| 🗂️ Full repository scan | Scans the current working tree, including ignored files such as .env, not just PR changes |
+| 🕰️ Git history scan | Optional scan of blobs reachable from local branches and tags to find secrets removed in later commits |
 | 📏 Large PR | Flags PRs over 200 / 500 / 1000 lines |
 | 🧪 Missing tests | Code changed but no tests touched |
 | ⚙️ Sensitive files | `.env`, Docker, CI workflows, lockfiles |
@@ -134,6 +136,38 @@ See [examples/example-comment.md](examples/example-comment.md) for full example.
 
 Without any key, only free rule checks run.
 
+## 🔎 Full repository secret scanning
+
+PR checks inspect added diff lines. The separate repository scanner inspects the checked-out working tree, including ignored files such as `.env`, so it can find credentials in files that were not changed in the current PR.
+
+Run it locally:
+
+```bash
+python src/analyzer.py --scan-repo .
+```
+
+Include Git history (local branches and tags) to look for credentials that were committed and later removed:
+
+```bash
+python src/analyzer.py --scan-repo . --scan-git-history
+```
+
+Use `--fail-on-findings` to return exit code 1 when potential secrets are found, or `--json` for machine-readable output. The scanner reports file paths, line numbers and finding types only; it never prints matched secret values.
+
+You can also enable it when using this GitHub Action:
+
+```yaml
+- uses: huseyindeger-dev/pr-risk-analyzer@v1
+  with:
+    scan-repository: true
+    scan-git-history: true
+    scan-fail-on-findings: true
+```
+
+For a complete history scan, make sure your checkout step fetches the full history (`fetch-depth: 0`). Otherwise only the commits available in the runner's local clone can be inspected. History scanning is opt-in because it can take longer on large repositories.
+
+The scanner skips Git metadata, common dependency/build directories, binary files and files larger than 2 MiB by default. Set `repository_scan.max_file_size_bytes` or add directory names under `repository_scan.exclude_dirs` in `.pr-risk.yml` to tune it. Pattern-based detection can produce false positives and cannot guarantee discovery of every secret; rotate any credential that may have been exposed.
+
 The Action also exposes step outputs — `risk-score`, `risk-label` (`Low`/`Medium`/`High`) and `findings-count` — so downstream steps can branch on the result:
 
 ```yaml
@@ -160,6 +194,7 @@ checks:
 ## 🔒 Privacy & security
 
 - Rule checks run **entirely inside GitHub Actions** — code never leaves the runner.
+- Full repository and Git-history scanning is local to the runner; no repository contents are uploaded by the scanner.
 - AI mode sends only a **truncated diff** to the provider you choose, using **your own key** — and suspected secrets in that diff are replaced with `[REDACTED: ...]` markers first. Detection is pattern-based, so treat it as defense-in-depth and never commit real credentials.
 - We never log secrets. Patterns are regex-based (added lines only, placeholders ignored), no external calls for rules. See [SECURITY.md](SECURITY.md) to report a vulnerability privately.
 
@@ -187,6 +222,7 @@ After merging a version bump into `main`, the release publishes automatically on
 - [x] v1.3 — Secret redaction before AI, Action outputs + opt-in `fail-threshold` gate, modular codebase
 - [x] v1.3.1 — Hardened secret scanning (unquoted/JSON/generic tokens), strict AI validation, pinned dependencies, automatic releases
 - [x] v1.4 — Pip packaging, synthetic-fixture noise suppression, formatting-tolerant AI validation, release-workflow fixes
+- [x] v1.5 — Full repository secret scanning, optional Git-history scanning, CLI + GitHub Action integration
 - [ ] GitLab / Bitbucket support
 - [ ] Local CLI mode (`pr-risk analyze ./diff`)
 

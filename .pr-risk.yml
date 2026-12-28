@@ -43,3 +43,9 @@ ai:
   max_files: 20              # max files included in the AI diff (risk-prioritised)
   max_chars_per_file: 1500   # per-file diff cap sent to the AI
   max_total_chars: 12000     # total diff budget sent to the AI
+
+# Full repository scanning (CLI or scan-repository Action input).
+repository_scan:
+  max_file_size_bytes: 2097152
+  exclude_dirs: []           # extra directory names to skip; common build/dependency dirs are skipped by default
+  scan_git_history: false    # scans local branches/tags only when explicitly enabled

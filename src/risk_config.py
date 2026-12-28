@@ -47,6 +47,11 @@ DEFAULT_CONFIG = {
         "max_chars_per_file": 1500,
         "max_total_chars": 12000,
     },
+    "repository_scan": {
+        "max_file_size_bytes": 2097152,
+        "exclude_dirs": [],
+        "scan_git_history": False,
+    },
 }
 
 
@@ -109,7 +114,7 @@ def resolve_config(user_config: dict | None = None) -> dict:
 
 
 def load_config(path: str | None = None) -> dict:
-    """Load `.pr-risk.yml` (or *path* / `$PR_RISK_CONFIG`) over the defaults.
+    """Load .pr-risk.yml (or *path* / $PR_RISK_CONFIG) over the defaults.
 
     A missing file simply means "use defaults". An unreadable or invalid
     file also falls back to defaults with a warning — the analysis must
@@ -135,7 +140,7 @@ def load_config(path: str | None = None) -> dict:
 
 
 def _config_path_from_args(argv: list[str] | None = None) -> str | None:
-    """Extract `--config <path>` / `--config=<path>` from CLI arguments."""
+    """Extract --config <path> / --config=<path> from CLI arguments."""
     args = list(sys.argv[1:] if argv is None else argv)
     for index, arg in enumerate(args):
         if arg.startswith("--config="):

@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [v1.5.0] - 2026-12-29
+### Added
+- Full repository secret scanning via `python src/analyzer.py --scan-repo .`: scans the working tree, including Git-ignored files such as `.env`, while skipping Git metadata, common dependency/build directories, binary files and oversized files.
+- Optional local Git-history scanning with `--scan-git-history`, which inspects blobs reachable from local branches and tags to find credentials that were removed in later commits.
+- GitHub Action inputs `scan-repository`, `scan-git-history` and `scan-fail-on-findings`; JSON output and an opt-in non-zero exit for CI enforcement.
+- Repository-scan configuration for file-size limits and additional excluded directories, plus dedicated unit tests.
+
+### Security
+- Repository scans report only paths, line numbers and finding labels; matched credential values are never printed or uploaded by the scanner.
+- Git-history scanning is opt-in and limited to refs present in the local checkout. A shallow checkout cannot reveal history that was not fetched.
+
+
 ## [v1.4.0] - 2026-12-27
 ### Added
 - Pip packaging: `pyproject.toml` now carries full PEP 621 project metadata, so `pip install .` (and wheel builds) work. Dependencies stay in sync with `requirements.txt`, the package version is kept in sync with `analyzer.__version__` (both enforced by tests and by the release workflow), and CI verifies a real package build on Python 3.10/3.12.
