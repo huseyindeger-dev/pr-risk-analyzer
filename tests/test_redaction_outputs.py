@@ -254,4 +254,4 @@ def test_analyzer_facade_reexports_module_api():
     assert analyzer.resolve_config is risk_config.resolve_config
     assert analyzer.get_pr_files is github_client.get_pr_files
     assert analyzer.build_comment is github_client.build_comment
-    assert analyzer.__version__ == "1.6.0"
+    assert analyzer.__version__ == "1.6.1"
