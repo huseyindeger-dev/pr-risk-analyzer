@@ -12,7 +12,7 @@ Automatically analyzes every Pull Request for risk and posts a clear review comm
 
 > Built for open-source maintainers. $0 to run, no credit card required.
 
----
+---..
 
 ## ✨ Features
 
