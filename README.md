@@ -166,6 +166,15 @@ You can also enable it when using this GitHub Action:
     scan-fail-on-findings: true
 ```
 
+### Choose scan scope with a PR comment
+
+To let maintainers choose the scope from the PR conversation, copy [`.github/workflows/scan-command.yml`](.github/workflows/scan-command.yml) into the same path in your own repository. It listens for these standalone replies to the PR Risk Analyzer comment:
+
+- `/scan-all` — scan the PR's complete checked-out working tree, including ignored files such as `.env`.
+- `/scan-changed` — rerun the analysis using only files changed in that pull request.
+
+Only repository owners, members, and collaborators can trigger these commands. The workflow needs the permissions declared in the file (`contents: read`, `pull-requests: read`, and `issues: write`). It checks out PR content as data for scanning and **does not execute scripts or workflows from the PR**. The all-files scan uses the repository's `.pr-risk.yml` scanner settings; binary files, common dependency/build directories, and files over the configured size are still skipped.
+
 For a complete history scan, make sure your checkout step fetches the full history (`fetch-depth: 0`). Otherwise only the commits available in the runner's local clone can be inspected. History scanning is opt-in because it can take longer on large repositories.
 
 The scanner skips Git metadata, common dependency/build directories, binary files and files larger than 2 MiB by default. Set `repository_scan.max_file_size_bytes` or add directory names under `repository_scan.exclude_dirs` in `.pr-risk.yml` to tune it. Pattern-based detection can produce false positives and cannot guarantee discovery of every secret; rotate any credential that may have been exposed.
