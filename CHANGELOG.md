@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [v1.6.0] - 2026-12-29
+### Added
+- PR conversation slash commands: reply `/scan-all` to scan the checked-out repository working tree, or `/scan-changed` to rerun analysis for only files changed in the PR.
+- An `issue_comment` workflow that accepts commands only from repository owners, members, and collaborators, checks out PR content as data, and never executes code from the PR.
+- A separate upserted full-scan report comment and unit tests for command parsing and report output.
+
+### Security
+- The command workflow uses read-only repository/PR access plus issue-comment write permission. It does not expose write credentials to PR code or run PR scripts.
+- The full scan validates that the checked-out commit still matches the open PR head before reporting results.
+
+
 ## [v1.5.1] - 2026-12-29
 ### Changed
 - PR risk comments now state that the current report covers changed PR files and explicitly ask whether maintainers want a full repository scan or only the changed files.
