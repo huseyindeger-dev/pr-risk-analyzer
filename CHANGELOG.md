@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [v1.5.1] - 2026-12-29
+### Changed
+- PR risk comments now state that the current report covers changed PR files and explicitly ask whether maintainers want a full repository scan or only the changed files.
+- Explain the `scan-repository: true` and optional `scan-git-history: true` Action inputs in the report.
+
+### Tests
+- Add regression coverage for the analysis-scope question and its setup guidance.
+
+
 ## [v1.5.0] - 2026-12-29
 ### Added
 - Full repository secret scanning via `python src/analyzer.py --scan-repo .`: scans the working tree, including Git-ignored files such as `.env`, while skipping Git metadata, common dependency/build directories, binary files and oversized files.
