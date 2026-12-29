@@ -241,6 +241,7 @@ After merging a version bump into `main`, the release publishes automatically on
 - [ ] Local CLI mode (`pr-risk analyze ./diff`)
 
 ## 🤝 Contributing
+ZAPi
 
 Issues and PRs welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).
 
